@@ -26,6 +26,7 @@ pub enum Execution {
     NtFiber,
     SysFiber,
     EarlyCascade,
+    WebAssembly,
 }
 
 impl Execution {
@@ -36,6 +37,7 @@ impl Execution {
                 | Execution::WinFiber
                 | Execution::NtFiber
                 | Execution::SysFiber
+                | Execution::WebAssembly
         )
     }
 }
@@ -51,6 +53,7 @@ impl fmt::Display for Execution {
             Execution::NtFiber => "ntFIBER",
             Execution::SysFiber => "sysFIBER",
             Execution::EarlyCascade => "ntEarlyCascade",
+            Execution::WebAssembly => "webassembly",
         };
         write!(f, "{}", s)
     }
@@ -129,6 +132,8 @@ fn parser() -> ArgMatches {
                         .help("Self execute using Fibers and indirect syscalls"),
                     clap::builder::PossibleValue::new("earlycascade")
                         .help("EarlyCascade injection via shim engine callback hijacking"),
+                    clap::builder::PossibleValue::new("webassembly")
+                        .help("WebAssembly evasion template"),
                 ]),
         )
         .arg(
@@ -202,6 +207,7 @@ fn args_checker(args: ArgMatches) -> Order {
         "ntfiber" => Execution::NtFiber,
         "sysfiber" => Execution::SysFiber,
         "earlycascade" => Execution::EarlyCascade,
+        "webassembly" => Execution::WebAssembly,
         _ => unreachable!("clap validates execution values"),
     };
 

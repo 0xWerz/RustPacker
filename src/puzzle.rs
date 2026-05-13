@@ -78,6 +78,7 @@ fn template_path_for_execution(execution: &Execution) -> &'static Path {
         Execution::NtFiber => Path::new("templates/ntFIBER/."),
         Execution::SysFiber => Path::new("templates/sysFIBER/."),
         Execution::EarlyCascade => Path::new("templates/ntEarlyCascade/."),
+        Execution::WebAssembly => Path::new("templates/webassembly/."),
     }
 }
 
